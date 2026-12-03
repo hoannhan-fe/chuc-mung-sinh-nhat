@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá thư mừng sinh nhật ba</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; color: #ffe8ee; font-family: Georgia, serif;
+  background: radial-gradient(ellipse at 50% 52%, #54253f, #27152d 48%, #120e1b 88%);
+}
+[hidden] { display: none !important }
+.cover {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: grid; align-content: center; justify-items: center;
+  padding: 7rem 1rem 3rem; gap: 2.4rem;
+  background-image: radial-gradient(1px 1px at 12% 26%, #ead1ae 90%, transparent),
+    radial-gradient(1px 1px at 79% 64%, #bf96a5 90%, transparent);
+  background-size: 149px 173px, 223px 211px;
+}
+.flowers { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
+.flowers canvas { width: 100%; height: 100%; display: block }
+.petal {
+  position: absolute; top: -24px; width: var(--size); height: calc(var(--size) * .64);
+  border-radius: 80% 18% 75% 24%;
+  background: linear-gradient(150deg, #ffe1df, #ec94af 65%, #bd638a);
+  animation: falling var(--duration) linear var(--delay) infinite;
+}
+@keyframes falling {
+  from { transform: translate(0, 0) rotate(12deg) }
+  50% { transform: translate(33px, calc(var(--drop) * .5)) rotate(155deg) rotateY(67deg) }
+  to { transform: translate(-18px, var(--drop)) rotate(310deg) rotateY(160deg) }
+}
+@media (prefers-reduced-motion: reduce) { .petal { display: none } }
+.envelope {
+  width: min(76vw, 350px); aspect-ratio: 1.55; position: relative; isolation: isolate;
+  perspective: 1000px; background: #aa616a; border-radius: 5px;
+  box-shadow: 0 22px 55px #0c071566;
+  animation: breathe 2.3s ease-in-out infinite;
+}
+@keyframes breathe { 50% { transform: scale(1.045); filter: brightness(1.08) } }
+.envelope.open { animation: none }
+.flap, .pocket, .fold, .trigger { position: absolute; inset: 0 }
+.flap {
+  z-index: 4; transform-origin: center top; border-radius: 5px;
+  background: linear-gradient(165deg, #ffe2d8, #daa1a3);
+  clip-path: polygon(0 0, 100% 0, 50% 61%);
+  transition: transform .65s ease, z-index 0s .32s;
+}
+.open .flap { transform: rotateX(178deg); z-index: 0 }
+.pocket { z-index: 2; border-radius: 5px; background: linear-gradient(110deg,#e4a7a7,#f6cabe); clip-path: polygon(0 0,50% 60%,100% 0,100% 100%,0 100%) }
+.fold { z-index: 3; background: linear-gradient(12deg,#e5b4af,#fbd9c9); border-radius: 5px; clip-path: polygon(0 100%,50% 46%,100% 100%) }
+.seal {
+  position: absolute; z-index: 5; top: 54%; left: 50%; transform: translate(-50%,-50%);
+  width: 49px; height: 47px; border-radius: 45% 51% 44% 49%;
+  display: grid; place-items: center; color: #ffced0; font-size: 24px;
+  background: radial-gradient(at 32% 25%,#cf727f,#913d54 75%);
+  border: 3px double #c88087; box-shadow: 0 3px 6px #6a394877;
+  transition: opacity .2s;
+}
+.open .seal { opacity: 0; pointer-events: none }
+.paper {
+  position: absolute; z-index: 1; inset: 6% 6% 4%; text-align: center;
+  padding: .9rem .5rem; color: #653546; border: 5px solid #fff2dd;
+  outline: 1px solid #d9ba99; outline-offset: -9px;
+  background: linear-gradient(155deg,#fff9eb,#f4e1ca);
+  visibility: hidden; transition: transform .85s cubic-bezier(.22,.7,.24,1) .4s;
+}
+.open .paper { visibility: visible; transform: translateY(-54%) rotate(-2deg) }
+.paper h1 { font: italic 500 clamp(1.5rem,5vw,2.4rem)/1.1 Georgia,serif; margin: .3rem 0 .6rem }
+.paper button {
+  position: relative; color: #772f4d; background: transparent; border: 0;
+  padding: .3rem; font: 600 .95rem system-ui; cursor: url("ban-tay.svg") 6 5, pointer;
+}
+#read::after {
+  content: ''; position: absolute; inset: auto .3rem 0; height: 2px;
+  background: linear-gradient(90deg, #b96584, #eaa684, #b96584);
+  transform: scaleX(.55); transition: transform .3s ease;
+}
+#read span { display: inline-block; color: #ad4768; transition: transform .3s ease }
+#read:is(:hover,:focus-visible)::after { transform: scaleX(1) }
+#read:is(:hover,:focus-visible) span { transform: translateY(-2px) scale(1.25) }
+#read:active { background: #f4d2cf; border-radius: .35rem }
+@keyframes revealGreeting { from { opacity: 0 } to { opacity: 1 } }
+iframe:not([hidden]) { animation: revealGreeting .55s ease-out }
+.trigger { z-index: 6; background: transparent; border: 0; cursor: url("ban-tay.svg") 6 5, pointer; border-radius: 5px }
+button:focus-visible { outline: 3px solid #c178a1; outline-offset: 4px }
+.hint { margin: 0; font-size: 1.15rem; font-style: italic; color: #edc7cc }
+.open + .hint { visibility: hidden }
+iframe { display: block; width: 100%; height: 100svh; border: 0 }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  iframe { height: 100dvh }
+  .cover { padding: max(5rem,18svh) 1rem 2rem; gap: 1.5rem }
+  .envelope { width: min(80vw,350px,65svh) }
+  .open .paper { transform: translateY(-68%) rotate(-2deg) }
+  #read { min-height: 44px; padding-inline: .8rem }
+  .trigger, #read { touch-action: manipulation }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope, iframe:not([hidden]) { animation: none }
+  .flap, .paper, .seal, #read::after, #read span { transition: none }
+}
+.trigger:active, .paper #read:active { cursor: url("ban-tay-chum.svg") 6 5, grabbing }
+</style>
+</head>
+<body>
+<main>
+  <div class="cover">
+    <div class="flowers" aria-hidden="true"><canvas></canvas></div>
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="paper" id="letter" inert>
+        <h1>Gửi ba,</h1>
+        <button id="read" type="button">Xem lời chúc <span aria-hidden="true">♡</span></button>
+      </div>
+      <div class="pocket"></div><div class="fold"></div>
+      <span class="seal" aria-hidden="true">♥</span>
+      <button class="trigger" type="button" aria-label="Mở phong bì" aria-controls="letter"></button>
+    </div>
+    <p class="hint">Chạm vào phong bì để mở thư</p>
+  </div>
+  <iframe hidden title="Lời con chúc mừng sinh nhật ba" allow="autoplay"></iframe>
+</main>
+<script>
+const flowers = document.querySelector('.flowers');
+const branches = flowers.querySelector('canvas');
+function paintBranches() {
+  const width = flowers.clientWidth, height = flowers.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  branches.width = Math.round(width * ratio);
+  branches.height = Math.round(height * ratio);
+  flowers.style.setProperty('--drop', (height + 50) + 'px');
+  const ctx = branches.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const scale = Math.min(width / (width < 650 ? 850 : 990), height / 510, 1.8);
+  function twig(x, y, cx, cy, endX, endY, weight) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(cx, cy, endX, endY);
+    ctx.lineWidth = weight;
+    ctx.strokeStyle = '#986b72';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+  function blossom(x, y, size, tilt) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    ctx.rotate(tilt);
+    const pink = ctx.createLinearGradient(0, 0, 0, -17);
+    pink.addColorStop(0, '#c76f90');
+    pink.addColorStop(.6, '#efb6c3');
+    pink.addColorStop(1, '#ffe2d8');
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = pink;
+      ctx.beginPath();
+      ctx.moveTo(0, 1);
+      ctx.bezierCurveTo(-15, -9, -9, -22, -2, -16);
+      ctx.bezierCurveTo(6, -24, 14, -10, 0, 1);
+      ctx.fill();
+      ctx.rotate(Math.PI * 2 / 5);
+    }
+    ctx.fillStyle = '#f5c278';
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.3, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+  for (const mirrored of [false, true]) {
+    ctx.save();
+    ctx.translate(mirrored ? width : 0, height * (mirrored ? .77 : .84));
+    ctx.scale(mirrored ? -scale : scale, scale);
+    twig(-18, 15, 27, -130, 166, -287, 7);
+    const sprays = [[8,-53,65,-77,108,-80],[31,-105,17,-164,27,-198],
+      [66,-159,114,-168,153,-186],[96,-202,74,-241,84,-269],
+      [127,-241,162,-246,191,-266],[151,-270,147,-299,156,-322]];
+    for (const [x,y,cx,cy,ex,ey] of sprays) {
+      twig(x,y,cx,cy,ex,ey,2.6);
+      for (const t of [.44,.74,1]) {
+        const u = 1 - t;
+        const bx = u*u*x + 2*u*t*cx + t*t*ex;
+        const by = u*u*y + 2*u*t*cy + t*t*ey;
+        const offset = t === .74 ? -11 : 9;
+        twig(bx,by,bx+offset,by-2,bx+offset,by-10,1.4);
+        blossom(bx+offset,by-10,t === 1 ? .83 : .65, bx);
+      }
+    }
+    ctx.restore();
+  }
+}
+new ResizeObserver(paintBranches).observe(flowers);
+for (let i = 0; i < 28; i++) {
+  const petal = document.createElement('i');
+  petal.className = 'petal';
+  petal.style.left = Math.random() * 100 + '%';
+  petal.style.opacity = .4 + Math.random() * .5;
+  petal.style.setProperty('--size', (7 + Math.random() * 9) + 'px');
+  petal.style.setProperty('--duration', (7 + Math.random() * 7) + 's');
+  petal.style.setProperty('--delay', (-Math.random() * 14) + 's');
+  flowers.append(petal);
+}
+
+const envelope = document.querySelector('.envelope');
+const trigger = document.querySelector('.trigger');
+const read = document.querySelector('#read');
+trigger.addEventListener('click', () => {
+  envelope.classList.add('open');
+  trigger.hidden = true;
+  document.querySelector('#letter').inert = false;
+  read.focus({preventScroll: true});
+});
+read.addEventListener('click', () => {
+  const greeting = document.querySelector('iframe');
+  greeting.src = 'Sinh-nhat-ruc-ro.html';
+  greeting.hidden = false;
+  document.querySelector('.cover').hidden = true;
+  greeting.focus();
+});
+</script>
+<script src="vet-sang.js"></script>
+</body>
+</html>
